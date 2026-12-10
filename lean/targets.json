@@ -24,6 +24,30 @@
           "value": "本题询问定理 2 对赋值函数的假设能否保证三角不等式在所有格上成立，包括缺少分配律或相对补的格。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict positivity applies at the join, so division uses a positive denominator, and at all logarithm arguments. Repeated points and equal or comparable pairs remain within the quantifiers. A carrier without elements supplies no triples.",
+        "correspondence": {
+          "conclusion": "For every A, B and C, the distance from A to C is at most the sum of the distances from A to B and B to C, as expressed by equation (24) after substituting equation (17).",
+          "correspondence": "The Lean binders quantify the lattice, the valuation, and the triple. The displayed sums and comparisons translate to real inequalities with sup for join, inf for meet, and the real logarithm for the logarithmic condition.",
+          "definitions": "Section 2 Definition 1 gives the lattice operations. Section 2 Definition 3 gives the valuation conditions. Section 3 equation (17) defines the distance as one minus the valuation of the meet divided by the valuation of the join.",
+          "hypotheses": "The lattice carries only its lattice structure. The real valuation is strictly positive, monotone, supermodular, and log-submodular. The last condition contains strict positivity again, as in Definition 3(iv).",
+          "reviewer": "site-review-sCcbk9D2xn3x6i0L-rGcl7n3qYMqm3jtwaWHn_wkfmY",
+          "scope": "This is the second bullet of Section 8. Theorem 2 already covers relatively complemented distributive lattices, so the unrestricted quantifier expresses the extension. Point separation, symmetric-difference distances and the reciprocal-supermodularity question belong to other source items.",
+          "source_statement": "Section 8, second bullet, page 12, asks whether the standard generalized Jaccard distance continues to satisfy the triangle inequality with the valuation assumptions of Theorem 2 when the structural hypotheses on the lattice are dropped."
+        },
+        "dependencies": "The frozen file imports Mathlib for lattices, monotonicity, real arithmetic and the real logarithm. The source reading uses Definition 3 and equations (17) and (24). The separate proof citation uses the fixed TrureTuring result.",
+        "domains": "The carrier is a type at universe u with a Lattice instance, the valuation has codomain the reals, and its arguments and all tested triples range over the whole carrier. No finite, bounded, distributive, or complemented lattice class is required.",
+        "evidence": {
+          "audit_sha256": "d3ec513892fe1a18b9569c675c77e7c5ee625cff0629a2faf9ea8ad11e2b4a8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1c5244e9a61c6b9e7966e8c8b5b1c0996c9134df35400e4255648c86501c490"
+        },
+        "nonvacuity": "The constant valuation with value one satisfies every valuation hypothesis on any lattice, including the nonmodular pentagon. This gives admissible triples beyond the class covered by Theorem 2.",
+        "preparer": "site-publication-365e8a8cd07252b508ff4f425b06c7312be23218",
+        "reviewer": "site-review-sCcbk9D2xn3x6i0L-rGcl7n3qYMqm3jtwaWHn_wkfmY",
+        "source_sha256": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f",
+        "target_digest": "b1a823473f603dc7795c73c55a813d402a36dd1d45049a21be3e3ad836798eac"
+      },
       "source": {
         "authors": [
           "Costin Bădică",
@@ -35,7 +59,7 @@
         "revision": "365e8a8cd07252b508ff4f425b06c7312be23218",
         "sha256": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b1a823473f603dc7795c73c55a813d402a36dd1d45049a21be3e3ad836798eac"
     }
   }
