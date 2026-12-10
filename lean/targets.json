@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052346-F5A4-BadicaJaccardTriangleArbitraryLattices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the generalized Jaccard distance on $L$ by\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\nUnder the stated assumptions on $f$, does the triangle inequality\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$\nhold for every $A,B,C\\in L$?",
+          "title": "The Jaccard triangle inequality on arbitrary lattices for supermodular and log-submodular valuations",
+          "value": "The question asks whether the valuation hypotheses of Theorem 2 guarantee the triangle inequality on every lattice, including lattices without distributivity or relative complements."
+        },
+        "zh": {
+          "statement": "在 $L$ 上定义广义 Jaccard 距离\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\n在上述关于 $f$ 的假设下，下面的三角不等式是否对任意 $A,B,C\\in L$ 都成立？\n\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$",
+          "title": "超模且对数次模赋值下任意格上的 Jaccard 三角不等式",
+          "value": "本题询问定理 2 对赋值函数的假设能否保证三角不等式在所有格上成立，包括缺少分配律或相对补的格。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Costin Bădică",
+          "Amelia Bădică"
+        ],
+        "locator": "§8, second bullet, “Arbitrary lattices for supermodular valuations”, printed and PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Costin Bădică and Amelia Bădică proved the triangle inequality on relatively complemented distributive lattices in Theorem 2. The cited TrureTuring declaration proves the triangle inequality on arbitrary lattices under the same valuation hypotheses.",
+        "revision": "365e8a8cd07252b508ff4f425b06c7312be23218",
+        "sha256": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f"
+      },
+      "state": "preparing",
+      "target_digest": "b1a823473f603dc7795c73c55a813d402a36dd1d45049a21be3e3ad836798eac"
+    }
+  }
 }
