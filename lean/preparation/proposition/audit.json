@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton, nondistributive and unbounded lattices are admitted by the binder. If a carrier has no points, the universal conclusion has no triples to check.",
+      "clause": "lattice-and-valuation",
+      "conclusion": "The triangle inequality is scoped under these binders for every triple on the chosen carrier.",
+      "definitions": "Lean Lattice includes a partial order with binary infimum and supremum, which are the meet and join described in Definition 1(ii).",
+      "dependencies": "The dictionary for order, meet and join comes from the Mathlib Lattice instance. The valuation codomain is Mathlib real numbers.",
+      "hypotheses": "The carrier has a Lattice instance. The four subsequent conditions are predicates on the valuation. The carrier may lack global bounds or relative complements.",
+      "nonvacuity": "The nonmodular pentagon with the constant valuation one supplies a valuation satisfying all four hypotheses and triples of lattice elements.",
+      "quantifiers": "The opening universal binders range over a carrier at universe u, its lattice structure, and every real-valued function on that carrier.",
+      "scope_and_credit": "Definition 1 on page 3 supplies the lattice structure. The authors ask to drop structural restrictions in the second bullet of Section 8 on page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Joining a point with itself gives the point, so the denominator is positive and the diagonal distance is zero. Comparable pairs also have a positive denominator.",
+      "clause": "jaccard-distance",
+      "conclusion": "The target uses this same distance function for the three pairs (A,C), (A,B), and (B,C) in the triangle inequality.",
+      "definitions": "The numerator is f of the meet and the denominator is f of the join. The real quotient is subtracted from one exactly as in equation (17).",
+      "dependencies": "The definition uses Mathlib infimum, supremum, and real arithmetic directly. Equation (17) is the formula on page 5.",
+      "hypotheses": "The helper is defined by real arithmetic. In the target the pointwise strict positivity of f ensures the denominator is positive for every pair.",
+      "nonvacuity": "On the two-element chain with values one and two in order, the distance between the distinct elements is one half and the valuation satisfies the given assumptions.",
+      "quantifiers": "The distance is defined for each A and B in the same lattice and parameterized by the same valuation f as the target.",
+      "scope_and_credit": "The cited Bădică and Bădică formula is the standard generalized Jaccard distance of Section 3, used again in Theorem 2 and the second Section 8 item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero values are excluded at every lattice element, including a bottom element when one exists. Thus the quotient and logarithmic expressions are used on positive inputs.",
+      "clause": "strict-positivity",
+      "conclusion": "The positivity implication governs the triangle claim for all triples, including those whose joins realize any allowed valuation value.",
+      "definitions": "The displayed comparison f(X) greater than zero is the same real comparison as zero less than f X in Lean.",
+      "dependencies": "The condition is a universal real order comparison. The same property gives a positive join value in equation (17) and positive inputs to the real logarithm.",
+      "hypotheses": "Theorem 2 supplies strict positivity as an explicit assumption. Definition 3(iv) also places it inside log-submodularity, matching the repeated conjunct in Lean.",
+      "nonvacuity": "The valuation constantly equal to the real number one is strictly positive and meets all the remaining inequalities with equality.",
+      "quantifiers": "Strict positivity is universally quantified over every X in L, with the valuation f bound in the outer quantifier.",
+      "scope_and_credit": "Strict positivity is specified in Definition 3(i) and Theorem 2. The second bullet of Section 8 extends the lattice class while keeping this valuation assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs give a reflexive real inequality. Constant valuations are allowed because the output comparison is weak.",
+      "clause": "monotonicity",
+      "conclusion": "The monotonicity assumption governs the universal triangle conclusion for every triple, including triples containing incomparable elements.",
+      "definitions": "Mathlib Monotone f uses the order on the lattice and the usual real order on the output values. Its implication has the direction X ≤ Y implies f X ≤ f Y.",
+      "dependencies": "Mathlib Monotone uses the order supplied by Lattice L and the real order on the codomain. Definition 3(vi) equation (8) gives the source meaning.",
+      "hypotheses": "Theorem 2 explicitly assumes monotonicity. The Lean hypothesis is independent of the hypotheses stating the two lattice sum inequalities.",
+      "nonvacuity": "On a two-element chain, assigning values one and two in increasing lattice order satisfies monotonicity, positivity and both sum inequalities.",
+      "quantifiers": "Monotone f compares every pair X,Y in the lattice subject to the premise X ≤ Y. Incomparable pairs impose no order requirement.",
+      "scope_and_credit": "The Bădică and Bădică Theorem 2 assumption is ordinary monotonicity. The paper separately discusses strict monotonicity for point separation on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a comparable pair the join and meet are the two original inputs, giving equality. The quantifier still includes such pairs and equal inputs.",
+      "clause": "supermodularity",
+      "conclusion": "This universal condition is an antecedent of the triangle inequality. Lean preserves the direction of both the supermodularity comparison and the target implication.",
+      "definitions": "In Definition 3(v) equation (7) the sum at the two inputs is at most the sum at their join and meet, with all additions in the reals.",
+      "dependencies": "The expression uses Mathlib real addition and order and the supremum and infimum of the given lattice.",
+      "hypotheses": "The target assumes the sum inequality separately from monotonicity and the condition on the logarithm.",
+      "nonvacuity": "The constant valuation one makes the two sums equal on every pair. It works also on nondistributive carriers.",
+      "quantifiers": "The sum inequality is required for every X,Y in the lattice, including pairs that are not comparable.",
+      "scope_and_credit": "This is Definition 3(v), equation (7), on page 3 and the supermodularity assumed in Theorem 2 for the standard distance addressed in Section 8 item 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four logarithm inputs are strictly positive. When X and Y are comparable the join and meet give back the original pair, so equality is allowed.",
+      "clause": "log-submodularity",
+      "conclusion": "The logarithmic comparison is part of the antecedent of the triangle inequality and has the sign prescribed by submodularity.",
+      "definitions": "Definition 3(iv) combines strict positivity with submodularity of log composed with f. By equation (6) the sum at join and meet is at most the sum at the inputs after applying the logarithm.",
+      "dependencies": "The only logarithm in the Lean condition is Mathlib Real.log. The comparison uses real addition and the lattice operations.",
+      "hypotheses": "The target assumes BadicaJaccard.logSubmodular f. Its strict positivity conjunct repeats the earlier explicit assumption from Theorem 2.",
+      "nonvacuity": "For the constant valuation one, each logarithm is zero. This supplies admissible valuations on arbitrary lattices, including the nonmodular pentagon.",
+      "quantifiers": "The first conjunct ranges over each lattice element. The second ranges over all pairs X,Y in the same lattice.",
+      "scope_and_credit": "Page 3 Definition 3(iii)–(iv) fixes the comparison. Section 8 item 2 carries it over from Theorem 2, while item 4 asks about relaxing it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A=B or B=C then the corresponding diagonal distance is zero, so the triangle comparison includes equality. No distinctness condition is imposed.",
+      "clause": "triangle-inequality",
+      "conclusion": "The direct distance is at most the sum along the intermediate point. Substituting equation (17) and collecting terms gives exactly equation (24) on page 7.",
+      "definitions": "The comparison applies the distance of equation (17) to the direct pair A,C and to the two pairs A,B and B,C passing through B.",
+      "dependencies": "The comparison uses BadicaJaccard.distance and real addition and order. Equation (24) documents the same inequality after substituting equation (17).",
+      "hypotheses": "The four assumptions are strict positivity, monotonicity, supermodularity and log-submodularity of f. The lattice has only its underlying Lattice structure.",
+      "nonvacuity": "There are admissible valuations and triples on the nonmodular pentagon, for example the constant valuation one. The carrier scope goes beyond Theorem 2.",
+      "quantifiers": "The conclusion is universal over all ordered triples A,B,C in the fixed lattice after all four valuation assumptions.",
+      "scope_and_credit": "The authors prove the restricted version in Theorem 2 and explicitly pose the extension in Section 8 item 2. The cited TrureTuring result addresses that extension in the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1c5244e9a61c6b9e7966e8c8b5b1c0996c9134df35400e4255648c86501c490",
+  "repository": "lean4human/L4H-20261210-052346-F5A4-BadicaJaccardTriangleArbitraryLattices",
+  "reviewer_operation": "site-review-sCcbk9D2xn3x6i0L-rGcl7n3qYMqm3jtwaWHn_wkfmY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review follows the second bullet of Section 8 on page 12 to Theorem 2 on pages 7–8 for the four retained valuation hypotheses, Definition 1 and Definition 3(i), (iii)–(vi) on page 3 for their mathematical meanings and the lattice operations, and equation (17) on page 5 for the distance. Equation (24) on page 7 identifies the universal triangle inequality. The seven clauses cover the lattice and real valuation, the distance, each of the four hypotheses, and the conclusion for every triple. The arbitrary-lattice quantifier includes the original theorem’s lattice class and the additional cases asked about in Section 8. The other Section 8 items have their own scopes.",
+  "source_digest": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f",
+  "target_id": "proposition"
+}
