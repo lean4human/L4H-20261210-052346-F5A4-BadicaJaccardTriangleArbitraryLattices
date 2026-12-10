@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L$ be an arbitrary lattice with meet $\\wedge$ and join $\\vee$. Let $f\\colon L\\to\\mathbb{R}$ be strictly positive and monotone",
+      "id": "lattice-and-valuation",
+      "lean_fragment": "∀ (L : Type u) [Lattice L] (f : L → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the generalized Jaccard distance on $L$ by\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$",
+      "id": "jaccard-distance",
+      "lean_fragment": "noncomputable def BadicaJaccard.distance {L : Type u} [Lattice L]\n    (f : L → ℝ) (A B : L) : ℝ :=\n  1 - f (A ⊓ B) / f (A ⊔ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(X)>0$ for every $X\\in L$ and $f(X)\\le f(Y)$ whenever $X\\le Y$",
+      "id": "strict-positivity",
+      "lean_fragment": "(∀ X : L, 0 < f X) →\n    Monotone f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(X)\\le f(Y)$ whenever $X\\le Y$",
+      "id": "monotonicity",
+      "lean_fragment": "Monotone f →\n    (∀ X Y : L, f X + f Y ≤ f (X ⊔ Y) + f (X ⊓ Y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf(X)+f(Y)\\le f(X\\vee Y)+f(X\\wedge Y)\n$$",
+      "id": "supermodularity",
+      "lean_fragment": "(∀ X Y : L, f X + f Y ≤ f (X ⊔ Y) + f (X ⊓ Y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\log f(X\\vee Y)+\\log f(X\\wedge Y)\\le \\log f(X)+\\log f(Y).\n$$",
+      "id": "log-submodularity",
+      "lean_fragment": "def BadicaJaccard.logSubmodular {L : Type u} [Lattice L] (f : L → ℝ) : Prop :=\n  (∀ X : L, 0 < f X) ∧\n    ∀ X Y : L, Real.log (f (X ⊔ Y)) + Real.log (f (X ⊓ Y)) ≤\n      Real.log (f X) + Real.log (f Y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the stated assumptions on $f$, does the triangle inequality\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$\nhold for every $A,B,C\\in L$?",
+      "id": "triangle-inequality",
+      "lean_fragment": "∀ A B C : L,\n      BadicaJaccard.distance f A C ≤ BadicaJaccard.distance f A B + BadicaJaccard.distance f B C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-365e8a8cd07252b508ff4f425b06c7312be23218",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition uses an arbitrary lattice and a real valuation, defines the meet-over-join distance from equation (17), and states the triangle inequality for every triple under the four valuation assumptions from Theorem 2.",
+      "credit": "Costin Bădică and Amelia Bădică established the restricted result and posed the arbitrary-lattice question in arXiv:2608.18194v1. The separately cited fixed TrureTuring declaration result proves the arbitrary-lattice proposition.",
+      "motivation": "Theorem 2 proves the triangle inequality for strictly positive, monotone, supermodular and log-submodular valuations on relatively complemented distributive lattices. The second bullet of Section 8 asks whether the same valuation hypotheses suffice on arbitrary lattices.",
+      "statement": "Define the generalized Jaccard distance on $L$ by\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\nUnder the stated assumptions on $f$, does the triangle inequality\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$\nhold for every $A,B,C\\in L$?",
+      "title": "The Jaccard triangle inequality on arbitrary lattices for supermodular and log-submodular valuations"
+    },
+    "zh": {
+      "contribution": "Lean 命题量化任意格和实值赋值，按式 (17) 用交与并的赋值之商定义广义 Jaccard 距离，并在定理 2 的四项赋值条件下对所有三元组陈述三角不等式。",
+      "credit": "Costin Bădică 和 Amelia Bădică 在 arXiv:2608.18194v1 证明受限格上的结果，并提出任意格上的问题。另列的 TrureTuring 固定声明 result 证明任意格上的命题。",
+      "motivation": "定理 2 在相对有补分配格上对严格为正、单调、超模且对数次模的赋值证明三角不等式。第 8 节第 2 条询问这些赋值条件在任意格上是否仍然充分。",
+      "statement": "在 $L$ 上定义广义 Jaccard 距离\n$$\nd_{f,J}(A,B)=1-\\frac{f(A\\wedge B)}{f(A\\vee B)}.\n$$\n在上述关于 $f$ 的假设下，下面的三角不等式是否对任意 $A,B,C\\in L$ 都成立？\n\n$$\nd_{f,J}(A,C)\\le d_{f,J}(A,B)+d_{f,J}(B,C)\n$$",
+      "title": "超模且对数次模赋值下任意格上的 Jaccard 三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052346-F5A4-BadicaJaccardTriangleArbitraryLattices",
+  "review_scope": {
+    "boundary_cases": "Strict positivity applies at the join, so division uses a positive denominator, and at all logarithm arguments. Repeated points and equal or comparable pairs remain within the quantifiers. A carrier without elements supplies no triples.",
+    "correspondence": {
+      "conclusion": "For every A, B and C, the distance from A to C is at most the sum of the distances from A to B and B to C, as expressed by equation (24) after substituting equation (17).",
+      "correspondence": "The Lean binders quantify the lattice, the valuation, and the triple. The displayed sums and comparisons translate to real inequalities with sup for join, inf for meet, and the real logarithm for the logarithmic condition.",
+      "definitions": "Section 2 Definition 1 gives the lattice operations. Section 2 Definition 3 gives the valuation conditions. Section 3 equation (17) defines the distance as one minus the valuation of the meet divided by the valuation of the join.",
+      "hypotheses": "The lattice carries only its lattice structure. The real valuation is strictly positive, monotone, supermodular, and log-submodular. The last condition contains strict positivity again, as in Definition 3(iv).",
+      "reviewer": "site-review-sCcbk9D2xn3x6i0L-rGcl7n3qYMqm3jtwaWHn_wkfmY",
+      "scope": "This is the second bullet of Section 8. Theorem 2 already covers relatively complemented distributive lattices, so the unrestricted quantifier expresses the extension. Point separation, symmetric-difference distances and the reciprocal-supermodularity question belong to other source items.",
+      "source_statement": "Section 8, second bullet, page 12, asks whether the standard generalized Jaccard distance continues to satisfy the triangle inequality with the valuation assumptions of Theorem 2 when the structural hypotheses on the lattice are dropped."
+    },
+    "dependencies": "The frozen file imports Mathlib for lattices, monotonicity, real arithmetic and the real logarithm. The source reading uses Definition 3 and equations (17) and (24). The separate proof citation uses the fixed TrureTuring result.",
+    "domains": "The carrier is a type at universe u with a Lattice instance, the valuation has codomain the reals, and its arguments and all tested triples range over the whole carrier. No finite, bounded, distributive, or complemented lattice class is required.",
+    "nonvacuity": "The constant valuation with value one satisfies every valuation hypothesis on any lattice, including the nonmodular pentagon. This gives admissible triples beyond the class covered by Theorem 2.",
+    "preparer": "site-publication-365e8a8cd07252b508ff4f425b06c7312be23218",
+    "reviewer": "site-review-sCcbk9D2xn3x6i0L-rGcl7n3qYMqm3jtwaWHn_wkfmY",
+    "source_sha256": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f",
+    "target_digest": "b1a823473f603dc7795c73c55a813d402a36dd1d45049a21be3e3ad836798eac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Costin Bădică",
+      "Amelia Bădică"
+    ],
+    "locator": "§8, second bullet, “Arbitrary lattices for supermodular valuations”, printed and PDF p. 12.",
+    "path": "README.md",
+    "prior_credit": "Costin Bădică and Amelia Bădică proved the triangle inequality on relatively complemented distributive lattices in Theorem 2. The cited TrureTuring declaration proves the triangle inequality on arbitrary lattices under the same valuation hypotheses.",
+    "revision": "365e8a8cd07252b508ff4f425b06c7312be23218",
+    "sha256": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f"
+  },
+  "source_digest": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f",
+  "sources": {
+    "README.md": {
+      "sha256": "7e2c748f58457b57eba8e7ca38a05a41bcec1176e1382b20fee68fd1c8bb076f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- The generalized Jaccard distance in equation (17). -/\nnoncomputable def BadicaJaccard.distance {L : Type u} [Lattice L]\n    (f : L → ℝ) (A B : L) : ℝ :=\n  1 - f (A ⊓ B) / f (A ⊔ B)\n\n/-- Strict positivity and submodularity of the logarithm, as in Definition 3(iv). -/\ndef BadicaJaccard.logSubmodular {L : Type u} [Lattice L] (f : L → ℝ) : Prop :=\n  (∀ X : L, 0 < f X) ∧\n    ∀ X Y : L, Real.log (f (X ⊔ Y)) + Real.log (f (X ⊓ Y)) ≤\n      Real.log (f X) + Real.log (f Y)\n\n/-- The triangle inequality on arbitrary lattices asked in the second bullet of §8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Lattice L] (f : L → ℝ),\n    (∀ X : L, 0 < f X) →\n    Monotone f →\n    (∀ X Y : L, f X + f Y ≤ f (X ⊔ Y) + f (X ⊓ Y)) →\n    BadicaJaccard.logSubmodular f →\n    ∀ A B C : L,\n      BadicaJaccard.distance f A C ≤ BadicaJaccard.distance f A B + BadicaJaccard.distance f B C\n",
+    "state": "preparing",
+    "target_digest": "b1a823473f603dc7795c73c55a813d402a36dd1d45049a21be3e3ad836798eac"
+  },
+  "target_id": "proposition"
+}
